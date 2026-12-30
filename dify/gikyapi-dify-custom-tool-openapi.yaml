@@ -1,0 +1,58 @@
+openapi: 3.1.0
+info:
+  title: Giky API — Multimodal Image, Video & Music Generation
+  description: Discover 54 live AI media models, submit idempotent async generation tasks, and poll task status on https://gikyapi.com
+  version: 1.0.0
+servers:
+  - url: https://gikyapi.com
+paths:
+  /api/catalog:
+    get:
+      operationId: listModels
+      summary: List all live Giky API image, video, music and 3D models with exact USD pricing
+      responses:
+        '200':
+          description: Live catalog JSON
+  /v1/tasks:
+    post:
+      operationId: createTask
+      summary: Submit an asynchronous AI image, video, or music generation task
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [model, operation, input]
+              properties:
+                model:
+                  type: string
+                  description: Live model slug from /api/catalog (e.g. nano-banana-3, seedance-2-5, kling-4-0, suno)
+                operation:
+                  type: string
+                  description: Operation name (e.g. text-to-image, image-to-image, text-to-video, image-to-video, text-to-music)
+                input:
+                  type: object
+                  description: Exact model input parameters matching the catalog schema
+      responses:
+        '200':
+          description: Created task object with id and status
+  /v1/tasks/{id}:
+    get:
+      operationId: getTask
+      summary: Poll task status and retrieve output media URLs once succeeded
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Task status and output URLs

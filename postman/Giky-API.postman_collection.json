@@ -1,0 +1,119 @@
+{
+  "info": {
+    "name": "Giky API · Model Discovery and Task Tracking",
+    "description": "Explore the live image and video model catalog and integrate Giky API's asynchronous task lifecycle. Start at the [Giky API website](https://gikyapi.com/) or read the [developer docs](https://gikyapi.com/docs/).\n\nStart with the public requests. The catalog lists exact model IDs, input schemas, availability and configuration price rows. Match input mode, resolution, duration and conditions before estimating a price. The [OpenAPI contract](https://gikyapi.com/openapi.json) describes the REST API.\n\nIn the authenticated folder, set `giky_api_key` in a private local environment and leave the collection variable empty. Task reads are scoped to the configured API key. Set `task_id` from an existing authorized task. Poll at least five seconds apart and back off on rate limits. Avoid sharing output URLs, environment values or task data publicly.\n\nThis collection contains GET requests. To add task submission in your integration, follow the [task docs](https://gikyapi.com/docs/tasks/), confirm the charge against the live price row, and use a stable Idempotency-Key with the exact same request when handling an ambiguous submission. Paid generation draws from a prepaid balance. See [billing](https://gikyapi.com/docs/billing/).\n\nAgent clients can use the separate [hosted MCP endpoint](https://gikyapi.com/docs/mcp/) at `https://gikyapi.com/mcp` using Streamable HTTP. The public MCP discovery tools and the client authorization instructions are documented there.\n",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{giky_api_key}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://gikyapi.com"
+    },
+    {
+      "key": "giky_api_key",
+      "value": ""
+    },
+    {
+      "key": "task_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Public discovery",
+      "item": [
+        {
+          "name": "List the live generation catalog",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/catalog",
+            "description": "Review model IDs, availability, operation schemas, and prices before designing an integration.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Read the OpenAPI contract",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/openapi.json",
+            "description": "Read endpoint definitions, request/response formats and authentication details.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Authenticated task tracking",
+      "item": [
+        {
+          "name": "List recent tasks",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/v1/tasks",
+            "description": "Use your private API key to list recent tasks owned by that key."
+          }
+        },
+        {
+          "name": "Read task details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/v1/tasks/{{task_id}}",
+            "description": "Replace the task ID with an ID owned by the configured key. Read job status and output URLs when available."
+          }
+        },
+        {
+          "name": "Read task events",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/v1/tasks/{{task_id}}/events",
+            "description": "Inspect events for an existing task owned by the configured key."
+          }
+        }
+      ]
+    }
+  ]
+}

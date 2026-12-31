@@ -1,0 +1,68 @@
+app:
+  description: "Turn any product photo or game concept image into a clean, textured 3D .GLB mesh ready for Blender, Unity, Unreal Engine, or Shopify 3D using Giky API's live 3D pipeline (workflow-photo-to-3d-studio, Tripo 3D, Hunyuan 3D, Meshy 3D, Rodin 3D). Get your FREE API key & 20 starter credits ($0.20, no card) at https://gikyapi.com/register/?utm_source=dify . Troubleshooting: HTTP 401 means GIKY_API_KEY is missing/placeholder — replace YOUR_GIKY_API_KEY in Environment Variables; HTTP 402 means low balance (top up from $5 at https://gikyapi.com/pricing/)."
+  icon: "🧊"
+  icon_background: "#DCFCE7"
+  mode: workflow
+  name: "Photo-to-3D .GLB Studio (Tripo, Hunyuan & Meshy 3D)"
+kind: app
+version: 0.1.5
+workflow:
+  environment_variables:
+    - id: env-giky-api-key
+      name: GIKY_API_KEY
+      value: "YOUR_GIKY_API_KEY"
+      value_type: secret
+  features: {}
+  graph:
+    edges:
+      - id: e1
+        source: start
+        target: submit_3d
+      - id: e2
+        source: submit_3d
+        target: end
+    nodes:
+      - data:
+          title: Start
+          type: start
+          variables:
+            - label: "Source Photo URL (public HTTPS)"
+              required: true
+              type: text-input
+              variable: image_url
+        id: start
+        position: {x: 80, y: 240}
+        type: custom
+      - data:
+          authorization:
+            config:
+              api_key: "{{#env.GIKY_API_KEY#}}"
+              type: bearer
+            type: api-key
+          body:
+            data: |
+              {
+                "model": "workflow-photo-to-3d-studio",
+                "operation": "workflow-run",
+                "input": {
+                  "image_urls": ["{{#start.image_url#}}"]
+                }
+              }
+            type: json
+          headers: "Content-Type: application/json"
+          method: post
+          title: "Run Photo-to-3D .GLB Pipeline via Giky API"
+          type: http-request
+          url: "https://gikyapi.com/v1/tasks"
+        id: submit_3d
+        position: {x: 380, y: 240}
+        type: custom
+      - data:
+          outputs:
+            - value_selector: ["submit_3d", "body"]
+              variable: task_response
+          title: End
+          type: end
+        id: end
+        position: {x: 680, y: 240}
+        type: custom

@@ -1,0 +1,326 @@
+{
+  "last_node_id": 7,
+  "last_link_id": 5,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "GikyAPIConfig",
+      "pos": [
+        40,
+        60
+      ],
+      "size": [
+        360,
+        110
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "giky_config",
+          "type": "GIKY_CONFIG",
+          "links": [
+            1,
+            2,
+            3
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GikyAPIConfig"
+      },
+      "widgets_values": [
+        "",
+        "https://gikyapi.com"
+      ],
+      "title": "1. Giky API Key & Config (Same Key Works for ComfyUI + MCP + CLI)",
+      "color": "#1d4ed8"
+    },
+    {
+      "id": 2,
+      "type": "GikyAPICheckBalance",
+      "pos": [
+        40,
+        210
+      ],
+      "size": [
+        360,
+        90
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "giky_config",
+          "type": "GIKY_CONFIG",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "credits",
+          "type": "FLOAT",
+          "links": [],
+          "slot_index": 0
+        },
+        {
+          "name": "usd",
+          "type": "FLOAT",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GikyAPICheckBalance"
+      },
+      "widgets_values": [],
+      "title": "Verify API Key & Credits",
+      "color": "#0f766e"
+    },
+    {
+      "id": 3,
+      "type": "GikyAPIGenerateImage",
+      "pos": [
+        450,
+        60
+      ],
+      "size": [
+        400,
+        280
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "giky_config",
+          "type": "GIKY_CONFIG",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "image_url",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "name": "task_id",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GikyAPIGenerateImage"
+      },
+      "widgets_values": [
+        "nano-banana-3",
+        "Minimalist amber glass serum bottle on raw travertine stone block, warm sunlit studio shadows, clean luxury skincare ad",
+        "1K",
+        "1:1",
+        "png",
+        180,
+        ""
+      ],
+      "title": "2. Quick Test Image (GPT Image 2 / Nano Banana 3 / Seedream 5)",
+      "color": "#4338ca"
+    },
+    {
+      "id": 4,
+      "type": "PreviewImage",
+      "pos": [
+        900,
+        60
+      ],
+      "size": [
+        340,
+        280
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 4
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "title": "Preview Output"
+    },
+    {
+      "id": 5,
+      "type": "GikyAPIGetTaskStatus",
+      "pos": [
+        450,
+        380
+      ],
+      "size": [
+        400,
+        110
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "giky_config",
+          "type": "GIKY_CONFIG",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "status",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 0
+        },
+        {
+          "name": "output_json",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GikyAPIGetTaskStatus"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "title": "Resume Any Task ID From Claude Code / Cursor MCP (Zero Double Billing)",
+      "color": "#475569"
+    },
+    {
+      "id": 6,
+      "type": "Note",
+      "pos": [
+        40,
+        340
+      ],
+      "size": [
+        360,
+        380
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "text": ""
+      },
+      "widgets_values": [
+        "USE ONE ACCOUNT ACROSS COMFYUI + CLAUDE CODE + CURSOR + N8N!\n\n1. Hosted MCP Endpoint (OAuth or GIKY_API_KEY):\n   https://gikyapi.com/mcp\n\n2. 1-Command CLI Setup for Claude Code / Cursor / Codex:\n   curl -fsSLO https://gikyapi.com/cli/giky-cli.mjs\n   node giky-cli.mjs setup mcp --client cursor --mode hosted --write\n\n3. ComfyUI Custom Node:\n   comfy node registry-install comfyui-gikyapi\n\n4. Free 20 starter credits ($0.20, no card): https://gikyapi.com/register/?utm_source=civitai&utm_medium=workflow&utm_campaign=wf05_mcp_claude_cursor_comfyui\n5. Full MCP docs: https://gikyapi.com/docs/mcp/?utm_source=civitai&utm_medium=workflow&utm_campaign=wf05_mcp_claude_cursor_comfyui"
+      ],
+      "title": "CLAUDE CODE / CURSOR MCP + COMFYUI COMPANION (gikyapi.com)",
+      "color": "#1e3a5f",
+      "bgcolor": "#0f172a"
+    },
+    {
+      "id": 7,
+      "type": "Note",
+      "pos": [
+        40,
+        -260
+      ],
+      "size": [
+        520,
+        210
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "title": "START HERE — Giky API Key Setup & Error Troubleshooting",
+      "properties": {
+        "text": ""
+      },
+      "widgets_values": [
+        "GIKY API (https://gikyapi.com) — QUICK SETUP & ERROR GUIDE\n1. Install node: comfy node registry-install comfyui-gikyapi (v0.2.1+)\n2. Get FREE API key (20 starter credits = $0.20, no card): https://gikyapi.com/register/\n3. Paste your giky_... key into 'Giky API Key & Config' (or set env var GIKY_API_KEY).\n4. Troubleshooting:\n   - 'Missing Giky API Key' -> Paste your key from gikyapi.com -> Dashboard -> API Keys.\n   - 'HTTP 402 Insufficient balance' -> Use Wan 3.0 480p / Nano Banana 3 / Suno on free $0.20 credits, or top up from $5 at gikyapi.com/pricing/."
+      ],
+      "color": "#233",
+      "bgcolor": "#355"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "GIKY_CONFIG"
+    ],
+    [
+      2,
+      1,
+      0,
+      3,
+      0,
+      "GIKY_CONFIG"
+    ],
+    [
+      3,
+      1,
+      0,
+      5,
+      0,
+      "GIKY_CONFIG"
+    ],
+    [
+      4,
+      3,
+      0,
+      4,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "title": "Giky API MCP + ComfyUI Companion Studio (55+ Cloud Models · gikyapi.com)",
+      "bounding": [
+        20,
+        15,
+        1245,
+        725
+      ],
+      "color": "#0891b2"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.82,
+      "offset": [
+        0,
+        0
+      ]
+    }
+  },
+  "version": 0.4
+}

@@ -1,0 +1,399 @@
+{
+  "last_node_id": 8,
+  "last_link_id": 7,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "GikyAPIConfig",
+      "pos": [
+        40,
+        80
+      ],
+      "size": [
+        360,
+        110
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "giky_config",
+          "type": "GIKY_CONFIG",
+          "links": [
+            1,
+            2,
+            3
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GikyAPIConfig"
+      },
+      "widgets_values": [
+        "",
+        "https://gikyapi.com"
+      ],
+      "title": "1. Giky API Key & Config (gikyapi.com)",
+      "color": "#1d4ed8"
+    },
+    {
+      "id": 2,
+      "type": "GikyAPICheckBalance",
+      "pos": [
+        40,
+        230
+      ],
+      "size": [
+        360,
+        90
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "giky_config",
+          "type": "GIKY_CONFIG",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "credits",
+          "type": "FLOAT",
+          "links": [],
+          "slot_index": 0
+        },
+        {
+          "name": "usd",
+          "type": "FLOAT",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "name": "summary",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GikyAPICheckBalance"
+      },
+      "widgets_values": [],
+      "title": "Optional: Check Free Credits / Balance",
+      "color": "#0f766e"
+    },
+    {
+      "id": 3,
+      "type": "GikyAPIGenerateImage",
+      "pos": [
+        450,
+        60
+      ],
+      "size": [
+        400,
+        290
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "giky_config",
+          "type": "GIKY_CONFIG",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            4,
+            5
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "image_url",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "name": "task_id",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GikyAPIGenerateImage"
+      },
+      "widgets_values": [
+        "nano-banana-3",
+        "Cinematic low-angle shot of a crimson sportbike carving through rain-slicked neon Tokyo asphalt, water spray frozen mid-air, anamorphic lens flare, commercial film still",
+        "1K",
+        "16:9",
+        "png",
+        180,
+        ""
+      ],
+      "title": "2. Keyframe Image (Nano Banana 3 · $0.029)",
+      "color": "#4338ca"
+    },
+    {
+      "id": 4,
+      "type": "PreviewImage",
+      "pos": [
+        450,
+        390
+      ],
+      "size": [
+        400,
+        260
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 4
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "title": "Preview Start Keyframe"
+    },
+    {
+      "id": 5,
+      "type": "GikyAPIGenerateVideo",
+      "pos": [
+        910,
+        60
+      ],
+      "size": [
+        430,
+        360
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "giky_config",
+          "type": "GIKY_CONFIG",
+          "link": 3
+        },
+        {
+          "name": "start_image",
+          "type": "IMAGE",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "preview_image",
+          "type": "IMAGE",
+          "links": [
+            6
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "video_path",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "name": "video_url",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 2
+        },
+        {
+          "name": "task_id",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GikyAPIGenerateVideo"
+      },
+      "widgets_values": [
+        "wan-3-0",
+        "auto",
+        "Dynamic low tracking shot following the motorcycle through splashing rain puddles, glowing neon reflections streaking across wet asphalt, smooth cinematic camera motion",
+        "480p",
+        4,
+        "16:9",
+        false,
+        420,
+        "",
+        "giky_zero_vram"
+      ],
+      "title": "3. Zero-VRAM Video (Default Wan 3.0 480p $0.14 → Switch to MiniMax H3 / Kling 4.0)",
+      "color": "#0369a1"
+    },
+    {
+      "id": 6,
+      "type": "PreviewImage",
+      "pos": [
+        1390,
+        60
+      ],
+      "size": [
+        380,
+        280
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 6
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "title": "Video First-Frame Preview (MP4 Auto-Saved in ComfyUI/output/gikyapi/)"
+    },
+    {
+      "id": 7,
+      "type": "Note",
+      "pos": [
+        40,
+        360
+      ],
+      "size": [
+        360,
+        310
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "text": ""
+      },
+      "widgets_values": [
+        "WHAT IS GIKY API (gikyapi.com)?\nUnified pay-as-you-go cloud API for 55+ Image, Video, Music & 3D models inside ComfyUI.\nNo monthly subscriptions. Prepaid credits never expire. 0 local VRAM needed!\n\n3-STEP SETUP:\n1. Install/update official node v0.2.0:\n   comfy node registry-install comfyui-gikyapi\n   (or git clone https://github.com/GikyAPI/comfyui-gikyapi)\n2. Get 20 FREE starter credits ($0.20, no card): https://gikyapi.com/register/?utm_source=civitai&utm_medium=workflow&utm_campaign=wf01_m3099309_v2\n3. Paste your key into Node 1 (or set GIKY_API_KEY env var) and hit Queue Prompt!\n\nTRANSPARENT PRICING:\n• Default run (Nano Banana 3 1K $0.029 + Wan 3.0 480p 4s $0.143 = $0.172) runs 100% INSIDE your free $0.20 starter credits!\n• Ready for MiniMax H3 ($0.248+), Kling 4.0 ($0.538+), Seedance 2.5 or Veo 3.1? Switch dropdown in 1 click after topping up from $5: https://gikyapi.com/pricing/?utm_source=civitai&utm_medium=workflow&utm_campaign=wf01_m3099309_v2\n• Live MiniMax H3 specs: https://gikyapi.com/models/minimax-h3/?utm_source=civitai&utm_medium=workflow&utm_campaign=wf01_m3099309_v2"
+      ],
+      "title": "READ ME — Giky API (gikyapi.com) · 30s Quickstart & Honest Pricing",
+      "color": "#1e3a5f",
+      "bgcolor": "#0f172a"
+    },
+    {
+      "id": 8,
+      "type": "Note",
+      "pos": [
+        40,
+        -260
+      ],
+      "size": [
+        520,
+        210
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "title": "START HERE — Giky API Key Setup & Error Troubleshooting",
+      "properties": {
+        "text": ""
+      },
+      "widgets_values": [
+        "GIKY API (https://gikyapi.com) — QUICK SETUP & ERROR GUIDE\n1. Install node: comfy node registry-install comfyui-gikyapi (v0.2.1+)\n2. Get FREE API key (20 starter credits = $0.20, no card): https://gikyapi.com/register/\n3. Paste your giky_... key into 'Giky API Key & Config' (or set env var GIKY_API_KEY).\n4. Troubleshooting:\n   - 'Missing Giky API Key' -> Paste your key from gikyapi.com -> Dashboard -> API Keys.\n   - 'HTTP 402 Insufficient balance' -> Use Wan 3.0 480p / Nano Banana 3 / Suno on free $0.20 credits, or top up from $5 at gikyapi.com/pricing/."
+      ],
+      "color": "#233",
+      "bgcolor": "#355"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "GIKY_CONFIG"
+    ],
+    [
+      2,
+      1,
+      0,
+      3,
+      0,
+      "GIKY_CONFIG"
+    ],
+    [
+      3,
+      1,
+      0,
+      5,
+      0,
+      "GIKY_CONFIG"
+    ],
+    [
+      4,
+      3,
+      0,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      5,
+      3,
+      0,
+      5,
+      1,
+      "IMAGE"
+    ],
+    [
+      6,
+      5,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "title": "Giky API (gikyapi.com) v2.0 — Zero-VRAM Cloud Video Pipeline (Free-Credit Verified Default)",
+      "bounding": [
+        20,
+        15,
+        1775,
+        680
+      ],
+      "color": "#2563eb"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.78,
+      "offset": [
+        0,
+        0
+      ]
+    }
+  },
+  "version": 0.4
+}

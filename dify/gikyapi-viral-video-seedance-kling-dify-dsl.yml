@@ -1,0 +1,74 @@
+app:
+  description: "Generate viral short-form AI videos from text prompts using Wan 3.0 ($0.1785/5s — runs immediately on 20 free starter credits = $0.20), or switch in 1 click to Seedance 2.5, Kling 4.0, Sora 2, or Veo 3.1 through a single Giky API key (https://gikyapi.com/dashboard/keys/)."
+  icon: "🎬"
+  icon_background: "#EDE9FE"
+  mode: workflow
+  name: "AI Video Studio: Seedance 2.5, Kling 4.0, Sora 2 & Wan 3.0"
+kind: app
+version: 0.1.5
+workflow:
+  environment_variables:
+    - id: env-giky-api-key
+      name: GIKY_API_KEY
+      value: "YOUR_GIKY_API_KEY"
+      value_type: secret
+  features: {}
+  graph:
+    edges:
+      - id: e1
+        source: start
+        target: submit_video
+      - id: e2
+        source: submit_video
+        target: end
+    nodes:
+      - data:
+          title: Start
+          type: start
+          variables:
+            - label: "Video Model (wan-3-0 runs on free $0.20 credit; also supports seedance-2-5, kling-4-0, sora-2, veo-3-1-standard)"
+              required: true
+              type: text-input
+              variable: model_slug
+            - label: "Video Scene Prompt"
+              required: true
+              type: paragraph
+              variable: video_prompt
+        id: start
+        position: {x: 80, y: 240}
+        type: custom
+      - data:
+          authorization:
+            config:
+              api_key: "{{#env.GIKY_API_KEY#}}"
+              type: bearer
+            type: api-key
+          body:
+            data: |
+              {
+                "model": "{{#start.model_slug#}}",
+                "operation": "text-to-video",
+                "input": {
+                  "prompt": "{{#start.video_prompt#}}",
+                  "resolution": "480p",
+                  "duration_seconds": 5
+                }
+              }
+            type: json
+          headers: "Content-Type: application/json"
+          method: post
+          title: "Submit AI Video Task via Giky API"
+          type: http-request
+          url: "https://gikyapi.com/v1/tasks"
+        id: submit_video
+        position: {x: 380, y: 240}
+        type: custom
+      - data:
+          outputs:
+            - value_selector: ["submit_video", "body"]
+              variable: task_response
+          title: End
+          type: end
+        id: end
+        position: {x: 680, y: 240}
+        type: custom

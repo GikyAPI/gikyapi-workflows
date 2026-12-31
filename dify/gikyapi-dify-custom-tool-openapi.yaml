@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Giky API — Multimodal Image, Video & Music Generation
-  description: Discover 54 live AI media models, submit idempotent async generation tasks, and poll task status on https://gikyapi.com
+  description: Discover 103 live AI video, image, music, voice & 3D models, submit idempotent async generation tasks, and poll task status on https://gikyapi.com (20 free starter credits = $0.20 at https://gikyapi.com/register/)
   version: 1.0.0
 servers:
   - url: https://gikyapi.com

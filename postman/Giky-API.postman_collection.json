@@ -1,9 +1,27 @@
 {
   "info": {
-    "name": "Giky API · Model Discovery and Task Tracking",
-    "description": "Explore the live image and video model catalog and integrate Giky API's asynchronous task lifecycle. Start at the [Giky API website](https://gikyapi.com/) or read the [developer docs](https://gikyapi.com/docs/).\n\nStart with the public requests. The catalog lists exact model IDs, input schemas, availability and configuration price rows. Match input mode, resolution, duration and conditions before estimating a price. The [OpenAPI contract](https://gikyapi.com/openapi.json) describes the REST API.\n\nIn the authenticated folder, set `giky_api_key` in a private local environment and leave the collection variable empty. Task reads are scoped to the configured API key. Set `task_id` from an existing authorized task. Poll at least five seconds apart and back off on rate limits. Avoid sharing output URLs, environment values or task data publicly.\n\nThis collection contains GET requests. To add task submission in your integration, follow the [task docs](https://gikyapi.com/docs/tasks/), confirm the charge against the live price row, and use a stable Idempotency-Key with the exact same request when handling an ambiguous submission. Paid generation draws from a prepaid balance. See [billing](https://gikyapi.com/docs/billing/).\n\nAgent clients can use the separate [hosted MCP endpoint](https://gikyapi.com/docs/mcp/) at `https://gikyapi.com/mcp` using Streamable HTTP. The public MCP discovery tools and the client authorization instructions are documented there.\n",
+    "name": "Giky API v2.0 — 103 AI Video, Image, Music & 3D Models (Viral Workflows)",
+    "description": "Official runnable Postman Collection for **Giky API (https://gikyapi.com)** — 103 live AI Video, Image, Music, Voice & 3D models via 1 pay-as-you-go API key.\n\n### Quick Start (30 Seconds)\n1. Sign up FREE (**20 starter credits = $0.20**, no credit card required) at https://gikyapi.com/register/?utm_source=postman\n2. Open **Dashboard -> API Keys**, create a key, and paste it into the `giky_api_key` collection variable.\n3. Run **Check Balance** (`GET /v1/balance`) or any of the **6 Viral Generation Requests** (Wan 3.0 480p, Nano Banana 3, E-Commerce Studio Pack, Suno V5, AI Voiceover TTS all run on your free $0.20 credits!).\n\n### Troubleshooting\n- **HTTP 401**: Your `giky_api_key` variable is blank or invalid — copy a valid key from https://gikyapi.com/dashboard/.\n- **HTTP 402**: Insufficient balance — top up pay-as-you-go from $5 (never expires) at https://gikyapi.com/pricing/.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Giky API Missing-Key Guard — reminds users immediately if giky_api_key is blank",
+          "const url = pm.request.url.toString();",
+          "const needsAuth = url.includes('/v1/');",
+          "const key = (pm.variables.get('giky_api_key') || '').trim();",
+          "const bad = !key || /(PASTE_YOUR|YOUR_API_KEY|YOUR_GIKY|REPLACE_|<YOUR)/i.test(key);",
+          "if (needsAuth && bad) {",
+          "  console.error('❌ MISSING GIKY API KEY! Get 20 free starter credits ($0.20, no card) at https://gikyapi.com/register/?utm_source=postman&utm_medium=collection -> Dashboard -> API Keys, then paste it into the giky_api_key collection variable.');",
+          "}"
+        ]
+      }
+    }
+  ],
   "auth": {
     "type": "bearer",
     "bearer": [
@@ -30,10 +48,10 @@
   ],
   "item": [
     {
-      "name": "Public discovery",
+      "name": "01. Public Discovery (No API Key Needed)",
       "item": [
         {
-          "name": "List the live generation catalog",
+          "name": "GET /api/catalog — List All 103 Live Models & Live Prices",
           "request": {
             "method": "GET",
             "header": [
@@ -43,14 +61,13 @@
               }
             ],
             "url": "{{base_url}}/api/catalog",
-            "description": "Review model IDs, availability, operation schemas, and prices before designing an integration.",
             "auth": {
               "type": "noauth"
             }
           }
         },
         {
-          "name": "Read the OpenAPI contract",
+          "name": "GET /openapi.json — OpenAPI 3.1 Contract",
           "request": {
             "method": "GET",
             "header": [
@@ -60,7 +77,6 @@
               }
             ],
             "url": "{{base_url}}/openapi.json",
-            "description": "Read endpoint definitions, request/response formats and authentication details.",
             "auth": {
               "type": "noauth"
             }
@@ -69,10 +85,10 @@
       ]
     },
     {
-      "name": "Authenticated task tracking",
+      "name": "02. Account & Task Polling (Requires GIKY_API_KEY)",
       "item": [
         {
-          "name": "List recent tasks",
+          "name": "GET /v1/balance — Check Free & Prepaid Credits",
           "request": {
             "method": "GET",
             "header": [
@@ -81,36 +97,157 @@
                 "value": "application/json"
               }
             ],
+            "url": "{{base_url}}/v1/balance"
+          }
+        },
+        {
+          "name": "GET /v1/tasks/{{task_id}} — Poll Task Status & Output URL",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/v1/tasks/{{task_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03. 6 Viral AI Video, Image, Music & 3D Recipes",
+      "item": [
+        {
+          "name": "POST /v1/tasks — wan-3-0 (text-to-video)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"wan-3-0\",\n  \"operation\": \"text-to-video\",\n  \"input\": {\n    \"prompt\": \"Cinematic vertical 9:16 macro reveal of an iced matcha latte poured in slow motion over crystal ice cubes on a sunlit marble café counter, golden morning rays, ultra crisp commercial lighting\",\n    \"resolution\": \"480p\",\n    \"aspect_ratio\": \"9:16\",\n    \"duration_seconds\": 5,\n    \"generate_audio\": false\n  }\n}"
+            },
             "url": "{{base_url}}/v1/tasks",
-            "description": "Use your private API key to list recent tasks owned by that key."
+            "description": "Short-Form Viral Video Factory — Wan 3.0 / MiniMax H3 / Kling 4.0 / Seedance 2.5 (Giky API)\n\nCost: Wan 3.0 480p 5s = **$0.1786** (runs immediately on your **$0.20 free starter credits**!)\n\nMissing API key? Sign up free ($0.20 credits) at https://gikyapi.com/register/?utm_source=postman"
           }
         },
         {
-          "name": "Read task details",
+          "name": "POST /v1/tasks — nano-banana-3 (text-to-image)",
           "request": {
-            "method": "GET",
+            "method": "POST",
             "header": [
               {
-                "key": "Accept",
+                "key": "Content-Type",
                 "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
               }
             ],
-            "url": "{{base_url}}/v1/tasks/{{task_id}}",
-            "description": "Replace the task ID with an ID owned by the configured key. Read job status and output URLs when available."
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"nano-banana-3\",\n  \"operation\": \"text-to-image\",\n  \"input\": {\n    \"prompt\": \"Minimalist luxury skincare serum bottle resting on wet volcanic basalt stone with water droplets, soft editorial rim light, 8k commercial studio photography, vertical composition\",\n    \"resolution\": \"1K\",\n    \"aspect_ratio\": \"9:16\",\n    \"output_format\": \"png\"\n  }\n}"
+            },
+            "url": "{{base_url}}/v1/tasks",
+            "description": "Nano Banana 3 + Veo 3.1 / Kling 4.0 Batch Ad Creative Studio (Giky API)\n\nCost: Nano Banana 3 1K = **$0.0286/image** (run up to **6 images** on your **$0.20 free starter credits**!)\n\nMissing API key? Sign up free ($0.20 credits) at https://gikyapi.com/register/?utm_source=postman"
           }
         },
         {
-          "name": "Read task events",
+          "name": "POST /v1/tasks — workflow-ecommerce-pack (workflow-run)",
           "request": {
-            "method": "GET",
+            "method": "POST",
             "header": [
               {
-                "key": "Accept",
+                "key": "Content-Type",
                 "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
               }
             ],
-            "url": "{{base_url}}/v1/tasks/{{task_id}}/events",
-            "description": "Inspect events for an existing task owned by the configured key."
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"workflow-ecommerce-pack\",\n  \"operation\": \"workflow-run\",\n  \"input\": {\n    \"image_urls\": [\n      \"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1024\"\n    ],\n    \"prompt\": \"Luxury minimalist marble pedestal with warm architectural sunlight shadows, editorial watch campaign backdrop\",\n    \"light_type\": \"low-angle sunlight\",\n    \"light_direction\": \"side\"\n  }\n}"
+            },
+            "url": "{{base_url}}/v1/tasks",
+            "description": "3-Step Luxury E-Commerce Product Photo Studio — Cutout + Backdrop + Relight (Giky API)\n\nCost: Built-in `workflow-ecommerce-pack` = **$0.1400/SKU** (runs all 3 steps on your **$0.20 free starter credits**!)\n\nMissing API key? Sign up free ($0.20 credits) at https://gikyapi.com/register/?utm_source=postman"
+          }
+        },
+        {
+          "name": "POST /v1/tasks — suno (text-to-music)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"suno\",\n  \"operation\": \"text-to-music\",\n  \"input\": {\n    \"prompt\": \"Upbeat tropical synth-pop instrumental hook for a summer product launch reel, crisp bassline, warm analog pads, catchy melody\",\n    \"style\": \"synth-pop, upbeat commercial, tropical house\",\n    \"title\": \"Summer Launch Groove\",\n    \"instrumental\": true,\n    \"model_version\": \"v5\",\n    \"output_format\": \"mp3\"\n  }\n}"
+            },
+            "url": "{{base_url}}/v1/tasks",
+            "description": "Suno V5 Full-Song AI Music & Soundtrack Producer (Giky API)\n\nCost: Suno V5 full song = **$0.0857** (generate **2 full tracks** on your **$0.20 free starter credits**!)\n\nMissing API key? Sign up free ($0.20 credits) at https://gikyapi.com/register/?utm_source=postman"
+          }
+        },
+        {
+          "name": "POST /v1/tasks — workflow-photo-to-3d-studio (workflow-run)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"workflow-photo-to-3d-studio\",\n  \"operation\": \"workflow-run\",\n  \"input\": {\n    \"image_urls\": [\n      \"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1024\"\n    ]\n  }\n}"
+            },
+            "url": "{{base_url}}/v1/tasks",
+            "description": "Photo-to-3D Clean .GLB Mesh Pipeline — Auto Cutout + Hunyuan 3D / Tripo 3D (Giky API)\n\nCost: `workflow-photo-to-3d-studio` = **$0.4114** (`hunyuan-3d` rapid = $0.3857; top up from $5 pay-as-you-go)\n\nMissing API key? Sign up free ($0.20 credits) at https://gikyapi.com/register/?utm_source=postman"
+          }
+        },
+        {
+          "name": "POST /v1/tasks — ai-voiceover-tts (text-to-audio)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"ai-voiceover-tts\",\n  \"operation\": \"text-to-audio\",\n  \"input\": {\n    \"prompt\": \"Stop paying five separate AI subscriptions. With Giky API, one pay-as-you-go key unlocks 103 video, image, music, and 3D models inside n8n and ComfyUI.\",\n    \"quality\": \"standard\",\n    \"language\": \"en\",\n    \"voice_id\": \"Rachel\",\n    \"output_format\": \"mp3\"\n  }\n}"
+            },
+            "url": "{{base_url}}/v1/tasks",
+            "description": "AI Voiceover & Talking-Head UGC Ad Factory — Multilingual TTS + Lip-Sync (Giky API)\n\nCost: Default `ai-voiceover-tts` = **$0.0171** (runs **11 voiceovers** on free **$0.20 credits**!; swap to `workflow-ugc-ad` for full TTS+Avatar+Captions in 1 call)\n\nMissing API key? Sign up free ($0.20 credits) at https://gikyapi.com/register/?utm_source=postman"
           }
         }
       ]

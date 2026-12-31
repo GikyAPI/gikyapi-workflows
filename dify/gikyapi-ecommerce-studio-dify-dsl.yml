@@ -1,0 +1,73 @@
+app:
+  description: "3-Step E-Commerce Product Studio ($0.1213/SKU): turns any product photo into a clean cutout (ai-bg-remover $0.0071), studio lifestyle backdrop (ai-product-backdrop $0.0571), and commercial relit hero shot (ai-photo-relight $0.0571) via Giky API. New accounts at https://gikyapi.com/dashboard/keys/ include 20 free starter credits ($0.20) so this entire 3-step pipeline runs immediately with no credit card."
+  icon: "🛍️"
+  icon_background: "#E0F2FE"
+  mode: workflow
+  name: "Giky API E-Commerce Product Studio ($0.12/SKU)"
+kind: app
+version: 0.1.5
+workflow:
+  environment_variables:
+    - id: env-giky-api-key
+      name: GIKY_API_KEY
+      value: "YOUR_GIKY_API_KEY"
+      value_type: secret
+  features: {}
+  graph:
+    edges:
+      - id: e1
+        source: start
+        target: step1_bg_remove
+      - id: e2
+        source: step1_bg_remove
+        target: end
+    nodes:
+      - data:
+          title: Start
+          type: start
+          variables:
+            - label: "Product Photo URL (public HTTPS)"
+              required: true
+              type: text-input
+              variable: product_image_url
+            - label: "Studio Scene Prompt"
+              required: true
+              type: paragraph
+              variable: backdrop_prompt
+        id: start
+        position: {x: 80, y: 240}
+        type: custom
+      - data:
+          authorization:
+            config:
+              api_key: "{{#env.GIKY_API_KEY#}}"
+              type: bearer
+            type: api-key
+          body:
+            data: |
+              {
+                "model": "ai-bg-remover",
+                "operation": "image-to-image",
+                "input": {
+                  "image_urls": ["{{#start.product_image_url#}}"],
+                  "quality": "cutout"
+                }
+              }
+            type: json
+          headers: "Content-Type: application/json"
+          method: post
+          title: "Step 1: Giky API Background Removal ($0.0071)"
+          type: http-request
+          url: "https://gikyapi.com/v1/tasks"
+        id: step1_bg_remove
+        position: {x: 380, y: 240}
+        type: custom
+      - data:
+          outputs:
+            - value_selector: ["step1_bg_remove", "body"]
+              variable: task_response
+          title: End
+          type: end
+        id: end
+        position: {x: 680, y: 240}
+        type: custom

@@ -1,0 +1,404 @@
+{
+  "last_node_id": 8,
+  "last_link_id": 6,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "GikyAPIConfig",
+      "pos": [
+        40,
+        60
+      ],
+      "size": [
+        360,
+        110
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "giky_config",
+          "type": "GIKY_CONFIG",
+          "links": [
+            1,
+            2,
+            3
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GikyAPIConfig"
+      },
+      "widgets_values": [
+        "",
+        "https://gikyapi.com"
+      ],
+      "title": "1. Giky API Key & Config (gikyapi.com)",
+      "color": "#1d4ed8"
+    },
+    {
+      "id": 2,
+      "type": "GikyAPIGenerateAudio",
+      "pos": [
+        450,
+        60
+      ],
+      "size": [
+        420,
+        310
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "giky_config",
+          "type": "GIKY_CONFIG",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio_path",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 0
+        },
+        {
+          "name": "audio_url",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "name": "task_id",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GikyAPIGenerateAudio"
+      },
+      "widgets_values": [
+        "suno",
+        "Dreamy cyberpunk synthwave anthem with analog bass arpeggios, shimmering pads, crisp punchy drums, uplifting cinematic chorus",
+        "cyberpunk synthwave, analog electronic, cinematic",
+        "Midnight Neon Drive",
+        true,
+        30,
+        "mp3",
+        240,
+        "Rachel",
+        "en",
+        "giky_suno_track"
+      ],
+      "title": "2A. Suno v5 Full Song Track ($0.086 · Auto-Saved MP3)",
+      "color": "#0f766e"
+    },
+    {
+      "id": 3,
+      "type": "GikyAPIGenerateImage",
+      "pos": [
+        450,
+        410
+      ],
+      "size": [
+        420,
+        280
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "giky_config",
+          "type": "GIKY_CONFIG",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "image_url",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "name": "task_id",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GikyAPIGenerateImage"
+      },
+      "widgets_values": [
+        "nano-banana-3",
+        "Minimalist retro-futuristic vinyl album cover art, lone sports car overlooking glowing cyan megacity skyline at dusk, crisp editorial design",
+        "1K",
+        "1:1",
+        "png",
+        180,
+        ""
+      ],
+      "title": "2B. Album Cover Art (Nano Banana 3 1K · $0.029)",
+      "color": "#4338ca"
+    },
+    {
+      "id": 4,
+      "type": "GikyAPIGenerateImage",
+      "pos": [
+        930,
+        410
+      ],
+      "size": [
+        420,
+        280
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "giky_config",
+          "type": "GIKY_CONFIG",
+          "link": 3
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            5,
+            6
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "image_url",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 1
+        },
+        {
+          "name": "task_id",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GikyAPIGenerateImage"
+      },
+      "widgets_values": [
+        "magnific",
+        "Ultra-crisp print-ready vinyl cover art, enhanced metallic reflections and fine film grain",
+        "2K",
+        "1:1",
+        "png",
+        180,
+        ""
+      ],
+      "title": "3. Magnific 2K Commercial Upscale ($0.014)",
+      "color": "#6d28d9"
+    },
+    {
+      "id": 5,
+      "type": "PreviewImage",
+      "pos": [
+        1400,
+        410
+      ],
+      "size": [
+        340,
+        280
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 5
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "title": "Preview Upscaled 2K Cover"
+    },
+    {
+      "id": 6,
+      "type": "SaveImage",
+      "pos": [
+        1400,
+        100
+      ],
+      "size": [
+        340,
+        260
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 6
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "gikyapi_album_cover_2k"
+      ],
+      "title": "Save 2K Cover to ComfyUI Output"
+    },
+    {
+      "id": 7,
+      "type": "Note",
+      "pos": [
+        40,
+        210
+      ],
+      "size": [
+        360,
+        470
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "text": ""
+      },
+      "widgets_values": [
+        "NO CREDIT CARD REQUIRED TO TEST THIS ENTIRE WORKFLOW!\n\nEXACT COST BREAKDOWN ON GIKY API (gikyapi.com):\n• Suno v5 Full Track: $0.086\n• Nano Banana 3 Cover (1K): $0.029\n• Magnific 2K Upscale: $0.014\n• TOTAL: $0.129 (leaves $0.071 left from your FREE $0.20 signup bonus!)\n\nSETUP (30s):\n1. Install node: comfy node registry-install comfyui-gikyapi\n2. Claim 20 FREE credits ($0.20): https://gikyapi.com/register/?utm_source=civitai&utm_medium=workflow&utm_campaign=wf04_free_suno_music_cover_magnific\n3. Paste key in Node 1 & Queue Prompt!\n• MP3 saves automatically to ComfyUI/output/gikyapi/\n• Want to animate the cover into a Music Video? Drop in 'Giky API Generate Video'!\n• Live Suno API docs: https://gikyapi.com/models/suno/?utm_source=civitai&utm_medium=workflow&utm_campaign=wf04_free_suno_music_cover_magnific"
+      ],
+      "title": "100% RUNS ON FREE $0.20 STARTER CREDITS! ($0.129 TOTAL)",
+      "color": "#1e3a5f",
+      "bgcolor": "#0f172a"
+    },
+    {
+      "id": 8,
+      "type": "Note",
+      "pos": [
+        40,
+        -260
+      ],
+      "size": [
+        520,
+        210
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "title": "START HERE — Giky API Key Setup & Error Troubleshooting",
+      "properties": {
+        "text": ""
+      },
+      "widgets_values": [
+        "GIKY API (https://gikyapi.com) — QUICK SETUP & ERROR GUIDE\n1. Install node: comfy node registry-install comfyui-gikyapi (v0.2.1+)\n2. Get FREE API key (20 starter credits = $0.20, no card): https://gikyapi.com/register/\n3. Paste your giky_... key into 'Giky API Key & Config' (or set env var GIKY_API_KEY).\n4. Troubleshooting:\n   - 'Missing Giky API Key' -> Paste your key from gikyapi.com -> Dashboard -> API Keys.\n   - 'HTTP 402 Insufficient balance' -> Use Wan 3.0 480p / Nano Banana 3 / Suno on free $0.20 credits, or top up from $5 at gikyapi.com/pricing/."
+      ],
+      "color": "#233",
+      "bgcolor": "#355"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "GIKY_CONFIG"
+    ],
+    [
+      2,
+      1,
+      0,
+      3,
+      0,
+      "GIKY_CONFIG"
+    ],
+    [
+      3,
+      1,
+      0,
+      4,
+      0,
+      "GIKY_CONFIG"
+    ],
+    [
+      4,
+      3,
+      0,
+      4,
+      1,
+      "IMAGE"
+    ],
+    [
+      5,
+      4,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      6,
+      4,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "title": "Free-Credit Verified Music + Cover + 2K Upscale Kit ($0.129 Total · gikyapi.com)",
+      "bounding": [
+        20,
+        15,
+        1745,
+        700
+      ],
+      "color": "#059669"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.78,
+      "offset": [
+        0,
+        0
+      ]
+    }
+  },
+  "version": 0.4
+}

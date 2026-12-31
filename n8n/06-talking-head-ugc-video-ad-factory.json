@@ -1,0 +1,401 @@
+{
+  "name": "AI Voiceover & Talking-Head UGC Ad Factory — Multilingual TTS + Lip-Sync (Giky API)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 🚀 AI Voiceover & Talking-Head UGC Ad Factory — Multilingual TTS + Lip-Sync (Giky API)\n**Powered by [Giky API (gikyapi.com)](https://gikyapi.com/register/?utm_source=n8n&utm_medium=workflow_template&utm_campaign=viral_pack_v2)** — 103 live AI Video, Image, Music, Voice & 3D models via **1 pay-as-you-go API key** (no monthly subscriptions, 0 local GPU).\n\n### ✅ How to Run in 30 Seconds\n1. **Get your FREE API Key**: Sign up at [gikyapi.com/register](https://gikyapi.com/register/?utm_source=n8n&utm_medium=workflow_template&utm_campaign=viral_pack_v2) (includes **20 free starter credits = $0.20**, no credit card required).\n2. **Copy your key**: Open **Dashboard → API Keys** and create a `giky_...` key.\n3. **Paste it**: Open node **`1. Giky API Config (Paste Key Here)`** and paste your key into `giky_api_key` (or set env var `GIKY_API_KEY` in n8n).\n4. Click **Execute Workflow**!\n\n### 💰 Cost & Model Switching\n- **Default run cost**: Default `ai-voiceover-tts` = **$0.0171** (runs **11 voiceovers** on free **$0.20 credits**!; swap to `workflow-ugc-ad` for full TTS+Avatar+Captions in 1 call)\n- **1-click swap models**: `workflow-ugc-ad` (3-step TTS+Avatar+Captions), `kling-avatar`, `ai-lip-sync`, `workflow-video-localize`\n- **Pay-as-you-go top-up**: From $5 (credits never expire) at [gikyapi.com/pricing](https://gikyapi.com/pricing/?utm_source=n8n&utm_medium=workflow_template&utm_campaign=viral_pack_v2)\n\n### 🛠️ Troubleshooting\n- **`❌ MISSING GIKY API KEY`**: You haven't pasted your key in node `1. Giky API Config` yet.\n- **`HTTP 401`**: Key is mistyped or revoked — copy a fresh key from Dashboard → API Keys.\n- **`HTTP 402 Insufficient Credits`**: Switch to a free-credit-compatible default (e.g. `wan-3-0` 480p / `nano-banana-3` / `suno` / `workflow-ecommerce-pack`) or top up from $5.\n\n*Architecture inspired by top community pattern: n8n #14316 (Ads Factory UGC AI Video Pipeline).*",
+        "height": 440,
+        "width": 660,
+        "color": 4
+      },
+      "id": "sticky-giky-guide",
+      "name": "START HERE — Giky API Setup & Pricing",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        160,
+        -240
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        180,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-api-key",
+              "name": "giky_api_key",
+              "value": "={{ $env.GIKY_API_KEY || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "cfg-model",
+              "name": "model",
+              "value": "ai-voiceover-tts",
+              "type": "string"
+            },
+            {
+              "id": "cfg-op",
+              "name": "operation",
+              "value": "text-to-audio",
+              "type": "string"
+            },
+            {
+              "id": "cfg-input",
+              "name": "input_json",
+              "value": "{\"prompt\": \"Stop paying five separate AI subscriptions. With Giky API, one pay-as-you-go key unlocks 103 video, image, music, and 3D models inside n8n and ComfyUI.\", \"quality\": \"standard\", \"language\": \"en\", \"voice_id\": \"Rachel\", \"output_format\": \"mp3\"}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "giky-config",
+      "name": "1. Giky API Config (Paste Key Here)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        400,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $input.first().json || {};\nconst key = String(cfg.giky_api_key || '').trim();\nconst isPlaceholder = !key || /(PASTE_YOUR|YOUR_API_KEY|YOUR_GIKY|REPLACE_|<YOUR|GIKY_XXX|CHANGEME)/i.test(key);\nreturn [{ json: { ...cfg, giky_api_key: key, has_valid_key: !isPlaceholder } }];"
+      },
+      "id": "validate-key-code",
+      "name": "2. Validate Giky API Key",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        620,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-has-key",
+              "leftValue": "={{ $json.has_valid_key }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-has-key",
+      "name": "Has Giky API Key?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        840,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "errorMessage": "❌ MISSING GIKY API KEY! You have not entered your GIKY_API_KEY yet. This workflow runs on Giky API (https://gikyapi.com — 103 live AI Video, Image, Music, Voice & 3D models with 1 pay-as-you-go key, 0 local GPU required). How to fix in 30 seconds: (1) Sign up FREE (20 starter credits = $0.20, no credit card required) at https://gikyapi.com/register/?utm_source=n8n&utm_medium=workflow_template&utm_campaign=viral_pack_v2 (2) Open Dashboard -> API Keys and create/copy your giky_... key (3) Paste it into the '1. Giky API Config (Paste Key Here)' node (or set the GIKY_API_KEY environment variable in n8n) and run again."
+      },
+      "id": "stop-missing-key",
+      "name": "❌ Missing Giky API Key (Read Error)",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1080,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://gikyapi.com/v1/tasks",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.giky_api_key }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $execution.id }}-step1"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $json.model, operation: $json.operation, input: typeof $json.input_json === 'string' ? JSON.parse($json.input_json) : $json.input_json }) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "submit-giky-task",
+      "name": "3. Submit Task to Giky API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1080,
+        220
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Explicit friendly error handler for Giky API HTTP responses (401 Missing/Invalid Key, 402 Insufficient Credits, etc.)\nconst item = $input.first().json || {};\nconst status = Number(item.statusCode || item.error?.status || item.httpCode || 0);\nconst errObj = item.error?.error || item.error || {};\nconst errCode = String(errObj.code || item.code || '');\nconst errMsg = String(errObj.message || item.message || JSON.stringify(item).slice(0, 260));\n\nif (status === 401 || errCode === 'unauthorized' || errCode === 'invalid_api_key') {\n  throw new Error(\n    '❌ INVALID OR MISSING GIKY API KEY (HTTP 401)! ' +\n    'Your Giky API key is missing, revoked, or mistyped. ' +\n    'Get a FREE API key (20 starter credits = $0.20, no credit card) at https://gikyapi.com/register/?utm_source=n8n&utm_medium=workflow_template&utm_campaign=viral_pack_v2 ' +\n    '-> Dashboard -> API Keys, then paste it into the \"1. Giky API Config (Paste Key Here)\" node.'\n  );\n}\nif (status === 402 || errCode === 'insufficient_balance') {\n  throw new Error(\n    '⚠️ INSUFFICIENT GIKY API CREDITS (HTTP 402)! ' +\n    'Your free $0.20 starter credits cover Wan 3.0 480p ($0.07-$0.18), Nano Banana 3 ($0.029), ' +\n    'Seedream 5 Pro ($0.05), AI BG Remover ($0.007), E-Commerce Studio Pack ($0.14), and Suno V5 ($0.086). ' +\n    'For 1080p Kling 4.0 / Seedance 2.5 / Veo 3.1 / MiniMax H3 / 3D models, top up pay-as-you-go from $5 (credits never expire) at https://gikyapi.com/pricing/?utm_source=n8n&utm_medium=workflow_template&utm_campaign=viral_pack_v2'\n  );\n}\nif (status === 403 || errCode === 'key_quota_exhausted') {\n  throw new Error(\n    '⚠️ GIKY API KEY SPENDING LIMIT REACHED (HTTP 403): ' + errMsg +\n    ' — Increase your key spending cap or check balance at https://gikyapi.com/pricing/?utm_source=n8n&utm_medium=workflow_template&utm_campaign=viral_pack_v2'\n  );\n}\nthrow new Error(\n  '❌ Giky API Request Error' + (status ? ' (HTTP ' + status + ')' : '') + ': ' + errMsg +\n  ' — Verify model parameters & live pricing at https://gikyapi.com/models/?utm_source=n8n&utm_medium=workflow_template&utm_campaign=viral_pack_v2'\n);\n"
+      },
+      "id": "api-error-handler",
+      "name": "❌ Giky API Error (401 Key / 402 Credits)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 6,
+        "unit": "seconds"
+      },
+      "id": "wait-poll",
+      "name": "4. Wait 6s",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://gikyapi.com/v1/tasks/{{ $json.id || $json.task_id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('2. Validate Giky API Key').item.json.giky_api_key }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "poll-giky-task",
+      "name": "5. Poll Giky API Task",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        200
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Inspect polled Giky API task status and surface friendly error if failed\nconst task = $input.first().json || {};\nconst status = String(task.status || '').toLowerCase();\nif (status === 'failed' || status === 'canceled' || status === 'cancelled') {\n  const code = String(task.error_code || '');\n  const msg = String(task.error_message || 'Generation task failed');\n  if (code === 'insufficient_balance') {\n    throw new Error('⚠️ INSUFFICIENT GIKY API CREDITS: ' + msg + ' — Top up from $5 at https://gikyapi.com/pricing/?utm_source=n8n&utm_medium=workflow_template&utm_campaign=viral_pack_v2');\n  }\n  throw new Error('❌ Giky API Task ' + (task.id || '') + ' ' + status + ': ' + msg + ' — Docs: https://gikyapi.com/models/?utm_source=n8n&utm_medium=workflow_template&utm_campaign=viral_pack_v2');\n}\nconst firstOutput = Array.isArray(task.outputs) && task.outputs.length > 0 ? task.outputs[0] : null;\nconst outputUrl = typeof firstOutput === 'string' ? firstOutput : (firstOutput && firstOutput.url) || '';\nreturn [{\n  json: {\n    task_id: task.id || '',\n    status,\n    is_done: status === 'succeeded',\n    output_url: outputUrl,\n    outputs: task.outputs || [],\n    model: task.model || '',\n    cost_usd: task.cost_usd ?? task.actual_cost_usd ?? null,\n    powered_by: 'Giky API (https://gikyapi.com)',\n  }\n}];\n"
+      },
+      "id": "parse-poll-status",
+      "name": "6. Parse Result & Errors",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-done",
+              "leftValue": "={{ $json.is_done }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-done",
+      "name": "7. Succeeded?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1980,
+        200
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "1. Giky API Config (Paste Key Here)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1. Giky API Config (Paste Key Here)": {
+      "main": [
+        [
+          {
+            "node": "2. Validate Giky API Key",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Validate Giky API Key": {
+      "main": [
+        [
+          {
+            "node": "Has Giky API Key?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Giky API Key?": {
+      "main": [
+        [
+          {
+            "node": "3. Submit Task to Giky API",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "❌ Missing Giky API Key (Read Error)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. Submit Task to Giky API": {
+      "main": [
+        [
+          {
+            "node": "4. Wait 6s",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "❌ Giky API Error (401 Key / 402 Credits)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4. Wait 6s": {
+      "main": [
+        [
+          {
+            "node": "5. Poll Giky API Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5. Poll Giky API Task": {
+      "main": [
+        [
+          {
+            "node": "6. Parse Result & Errors",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "❌ Giky API Error (401 Key / 402 Credits)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6. Parse Result & Errors": {
+      "main": [
+        [
+          {
+            "node": "7. Succeeded?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "7. Succeeded?": {
+      "main": [
+        [],
+        [
+          {
+            "node": "4. Wait 6s",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "gikyapi_website": "https://gikyapi.com"
+  }
+}
